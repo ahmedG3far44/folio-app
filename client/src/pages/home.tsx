@@ -19,7 +19,6 @@ import PrimaryBtn from "@/components/buttons/PrimaryBtn";
 import Logo from "@/components/Logo";
 import User from "@/components/User";
 import Image from "@/components/ui/image";
-import DemoCredentialsPopup from "@/components/DemoCredentialsPopup";
 
 const FEATURE_IMAGES = [
   "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80",
@@ -541,7 +540,6 @@ function LandingPage() {
 
         <Footer />
       </div>
-      <DemoCredentialsPopup />
     </>
   );
 }

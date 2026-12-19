@@ -3,12 +3,12 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mongodb"
   url      = env("DATABASE_URL")
 }
 
 model Users {
-  id              String         @id @unique @default(cuid())
+  id              String         @id @default(auto()) @map("_id") @db.ObjectId
   name            String
   email           String         @unique
   picture         String?
@@ -40,33 +40,33 @@ enum UserStatus {
 }
 
 model Bio {
-  id        String  @id @default(cuid())
+  id        String  @id @default(auto()) @map("_id") @db.ObjectId
   heroImage String? @default("https://placehold.co/350x350.png")
-  bio       String? @db.Text
+  bio       String?
   jobTitle  String? @default("change your current job title.... ")
   bioName   String? @default("change your name....")
   userId    Users   @relation(fields: [usersId], references: [id])
-  usersId   String
+  usersId   String  @db.ObjectId
 }
 
 model Experiences {
-  id        String   @id @default(cuid())
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
   cName     String
   cLogo     String?
   position  String?
   duration  String
-  role      String   @db.Text
+  role      String
   location  String
   userId    Users    @relation(fields: [usersId], references: [id])
-  usersId   String
+  usersId   String   @db.ObjectId
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
 model Projects {
-  id          String       @id @default(cuid())
+  id          String       @id @default(auto()) @map("_id") @db.ObjectId
   title       String
-  description String       @db.Text
+  description String
   thumbnail   String
   tags        Tags[]
   ImagesList  ImagesList[]
@@ -74,70 +74,70 @@ model Projects {
   views       Float        @default(0.0)
   source      String?
   userId      Users        @relation(fields: [usersId], references: [id])
-  usersId     String
+  usersId     String       @db.ObjectId
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
 }
 
 model Tags {
-  id         String    @id @default(cuid())
+  id         String    @id @default(auto()) @map("_id") @db.ObjectId
   tagName    String
   Projects   Projects? @relation(fields: [projectsId], references: [id])
-  projectsId String?
+  projectsId String?   @db.ObjectId
 }
 
 model ImagesList {
-  id         String   @id @default(cuid())
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
   url        String
   projectId  Projects @relation(fields: [projectsId], references: [id])
-  projectsId String
+  projectsId String   @db.ObjectId
 }
 
 model Skills {
-  id        String   @id @default(cuid())
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
   skillName String
   skillLogo String?
   userId    Users    @relation(fields: [usersId], references: [id])
-  usersId   String
+  usersId   String   @db.ObjectId
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
 model Testimonials {
-  id        String   @id @default(cuid())
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
   profile   String
   name      String
-  feedback  String?  @db.Text
+  feedback  String?
   video     String?
   position  String
   userId    Users    @relation(fields: [usersId], references: [id])
-  usersId   String
+  usersId   String   @db.ObjectId
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
 model Contacts {
-  id       String  @id @default(cuid())
+  id       String  @id @default(auto()) @map("_id") @db.ObjectId
   linkedin String?
   github   String?
   youtube  String?
   twitter  String?
   userId   Users   @relation(fields: [usersId], references: [id])
-  usersId  String
+  usersId  String  @db.ObjectId
 }
 
 model Layouts {
-  id             String  @id @default(cuid())
+  id             String  @id @default(auto()) @map("_id") @db.ObjectId
   heroLayout     String? @default("1")
   expLayout      String  @default("1")
   skillsLayout   String  @default("1")
   projectsLayout String  @default("1")
   userId         Users   @relation(fields: [usersId], references: [id])
-  usersId        String
+  usersId        String  @db.ObjectId
 }
 
 model Theme {
-  id              String   @id @default(cuid())
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
   themeName       String   @default("Midnight Eclipse")
   backgroundColor String   @default("#0a0a0a")
   cardColor       String   @default("#171717")

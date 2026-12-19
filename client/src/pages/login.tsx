@@ -5,13 +5,23 @@ import { useAuth } from "@/contexts/AuthProvider";
 import { useTheme } from "@/contexts/ThemeProvider";
 
 import { Link, Navigate, useNavigate } from "react-router-dom";
-import { Eye, EyeOff, Mail, Lock } from "lucide-react";
+import { Eye, EyeOff, Mail, Lock, Shield, User } from "lucide-react";
 
 import Logo from "@/components/Logo";
 import SubmitButton from "@/components/submit-button";
 import ErrorMessage from "@/components/ErrorMessage";
 
 const URL_SERVER = import.meta.env.VITE_API_URL as string;
+
+const DEMO_USER_CREDENTIALS = {
+  email: "user@demo.com",
+  password: "Demo@123456",
+};
+
+const DEMO_ADMIN_CREDENTIALS = {
+  email: "admin@demo.com",
+  password: "Demo@123456",
+};
 
 function LoginPage() {
   const navigate = useNavigate();
@@ -25,25 +35,20 @@ function LoginPage() {
     password: "",
   });
 
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-
+  const loginWithCredentials = async (email: string, password: string) => {
     try {
       setError(null);
       setPending(true);
-      const { email, password } = loginUser;
 
       if (!email || !password)
-        throw new Error(
-          "Please fill in both email and password fields."
-        );
+        throw new Error("Please fill in both email and password fields.");
 
       const response = await fetch(`${URL_SERVER}/auth/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(loginUser),
+        body: JSON.stringify({ email, password }),
       });
 
       const data = await response.json();
@@ -71,6 +76,28 @@ function LoginPage() {
     } finally {
       setPending(false);
     }
+  };
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const { email, password } = loginUser;
+    await loginWithCredentials(email, password);
+  };
+
+  const handleDemoUserLogin = async () => {
+    setUser(DEMO_USER_CREDENTIALS);
+    await loginWithCredentials(
+      DEMO_USER_CREDENTIALS.email,
+      DEMO_USER_CREDENTIALS.password
+    );
+  };
+
+  const handleDemoAdminLogin = async () => {
+    setUser(DEMO_ADMIN_CREDENTIALS);
+    await loginWithCredentials(
+      DEMO_ADMIN_CREDENTIALS.email,
+      DEMO_ADMIN_CREDENTIALS.password
+    );
   };
 
   if (isLogged) return <Navigate to="/profile/bio" />;
@@ -139,6 +166,7 @@ function LoginPage() {
                 onChange={(e) =>
                   setUser({ ...loginUser, email: e.target.value })
                 }
+                value={loginUser.email}
                 type="email"
                 placeholder="you@example.com"
                 autoComplete="email"
@@ -171,6 +199,7 @@ function LoginPage() {
                 onChange={(e) =>
                   setUser({ ...loginUser, password: e.target.value })
                 }
+                value={loginUser.password}
                 type={showPassword ? "text" : "password"}
                 placeholder="Enter your password"
                 autoComplete="current-password"
@@ -196,7 +225,7 @@ function LoginPage() {
           </SubmitButton>
         </form>
 
-        <div className="flex items-center gap-4 my-8">
+        <div className="flex items-center gap-4 my-6">
           <div
             style={{ backgroundColor: defaultTheme.secondaryText }}
             className="flex-1 h-px opacity-20"
@@ -213,7 +242,38 @@ function LoginPage() {
           />
         </div>
 
-        <CardFooter className="p-0">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button
+            type="button"
+            disabled={pending}
+            onClick={handleDemoUserLogin}
+            style={{
+              borderColor: defaultTheme.borderColor,
+              backgroundColor: defaultTheme.backgroundColor,
+              color: defaultTheme.secondaryText,
+            }}
+            className="w-full py-3 px-4 border-2 rounded-lg font-medium transition-all duration-200 hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          >
+            <User size={16} />
+            <span>Login as User</span>
+          </button>
+          <button
+            type="button"
+            disabled={pending}
+            onClick={handleDemoAdminLogin}
+            style={{
+              borderColor: defaultTheme.borderColor,
+              backgroundColor: defaultTheme.backgroundColor,
+              color: defaultTheme.secondaryText,
+            }}
+            className="w-full py-3 px-4 border-2 rounded-lg font-medium transition-all duration-200 hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          >
+            <Shield size={16} />
+            <span>Login as Admin</span>
+          </button>
+        </div>
+
+        <CardFooter className="p-0 mt-6">
           <div
             style={{ color: defaultTheme.secondaryText }}
             className="w-full text-center"
