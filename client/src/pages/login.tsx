@@ -252,7 +252,7 @@ function LoginPage() {
               backgroundColor: defaultTheme.backgroundColor,
               color: defaultTheme.secondaryText,
             }}
-            className="w-full py-3 px-4 border-2 rounded-lg font-medium transition-all duration-200 hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className="w-full py-3 px-4 border-2 rounded-lg text-sm font-normal whitespace-nowrap transition-all duration-200 hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             <User size={16} />
             <span>Login as User</span>
@@ -266,7 +266,7 @@ function LoginPage() {
               backgroundColor: defaultTheme.backgroundColor,
               color: defaultTheme.secondaryText,
             }}
-            className="w-full py-3 px-4 border-2 rounded-lg font-medium transition-all duration-200 hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className="w-full py-3 px-4 border-2 rounded-lg text-sm font-normal whitespace-nowrap transition-all duration-200 hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             <Shield size={16} />
             <span>Login as Admin</span>
