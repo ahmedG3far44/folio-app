@@ -70,8 +70,14 @@ app.use((err, req, res, next) => {
   res.status(500).json({ message: "Internal server error." });
 });
 
-app.listen(PORT, () => {
-  console.log(
-    `HTTP Server running on port ${PORT} ==> ${env.NODE_ENV} environment`,
-  );
-});
+// On Vercel the Express app is exported and invoked by the serverless function,
+// so it must not bind its own port there.
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(
+      `HTTP Server running on port ${PORT} ==> ${env.NODE_ENV} environment`,
+    );
+  });
+}
+
+export default app;
