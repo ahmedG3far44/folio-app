@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "npm ci && npx prisma generate",
+  "installCommand": "npm ci && npx prisma generate --schema=src/prisma/schema.prisma",
   "rewrites": [{ "source": "/(.*)", "destination": "/api/index.js" }]
 }
